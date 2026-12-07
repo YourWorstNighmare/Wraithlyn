@@ -1,0 +1,41 @@
+{
+  "name": "wraithlyn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A modular Discord bot by Horizon Forge Studios.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "backup": "node scripts/backup.js",
+    "backup:drill": "node scripts/restore-drill.js",
+    "migrate": "node scripts/migrate.js apply",
+    "migrate:keys": "node scripts/migrate-keys.js",
+    "migrate:check": "node scripts/migrate.js check",
+    "migrate:status": "node scripts/migrate.js status",
+    "deploy": "node scripts/deploy-commands.js",
+    "dashboard": "node apps/dashboard/server.js",
+    "dashboard:dev": "node --watch apps/dashboard/server.js",
+    "restore": "node scripts/restore.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test"
+  },
+  "dependencies": {
+    "axios": "^1.21.0",
+    "discord.js": "^14.27.0",
+    "dotenv": "^18.0.9",
+    "pg": "^8.23.1",
+    "riffy": "^1.0.12",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "eslint": "^10.14.0",
+    "globals": "^17.13.0"
+  }
+}

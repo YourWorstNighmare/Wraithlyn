@@ -1,0 +1,17 @@
+.git
+.vs
+.vscode
+.idea
+node_modules
+coverage
+dist
+build
+backups
+logs
+tests
+docs
+.env
+.env.*
+!.env.example
+*.dump
+*.log
