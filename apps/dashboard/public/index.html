@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Configure Wraithlyn for your Discord servers.">
+  <title>Wraithlyn Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Wraithlyn dashboard home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">WRAITHLYN<span>CONTROL CENTER</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Dashboard">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <div class="nav-section-label">SERVER SETTINGS</div>
+        <button class="nav-link" data-view="general"><span class="nav-icon">◈</span>General</button>
+        <button class="nav-link" data-view="welcome"><span class="nav-icon">✧</span>Welcome</button>
+        <button class="nav-link" data-view="social"><span class="nav-icon">◎</span>Social alerts</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="bot-status"><span class="status-dot"></span><span><b>Wraithlyn Dashboard</b><small>Settings service ready</small></span><span class="status-pill">READY</span></div>
+        <div class="user-card" id="user-card" hidden>
+          <img id="user-avatar" alt="" class="avatar avatar-small">
+          <span class="user-meta"><b id="user-name"></b><small>Discord account</small></span>
+          <button class="icon-button" id="logout" title="Sign out" aria-label="Sign out">↗</button>
+        </div>
+        <div class="sidebar-footnote">A calmer way to run your community.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>Wraithlyn</span><span class="crumb-sep">/</span><b id="breadcrumb-current">Overview</b></div>
+        <div class="topbar-right"><span class="secure-label"><span>⌑</span> Secure dashboard</span><span class="topbar-divider"></span><span class="version-label">CONTROL CENTER <b>1.0</b></span></div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="auth-view" class="auth-view" hidden>
+          <div class="auth-glow"></div>
+          <div class="auth-card">
+            <div class="auth-symbol"><span class="brand-mark large" aria-hidden="true"><span></span><span></span><span></span></span></div>
+            <div class="eyebrow">YOUR SERVER, IN FOCUS</div>
+            <h1>Welcome to <span>Wraithlyn.</span></h1>
+            <p class="auth-copy">Manage your community settings with a clear view of everything that matters.</p>
+            <a class="button button-discord" href="/auth/login"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.2A18.2 18.2 0 0 0 15.2 3.8l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.2 18.2 0 0 0-4.5 1.4C1.5 9.4.7 13.5 1.1 17.6a18.3 18.3 0 0 0 5.5 2.8l1.2-2a11.6 11.6 0 0 1-1.9-.9l.5-.4a13.1 13.1 0 0 0 11.2 0l.5.4a11.6 11.6 0 0 1-1.9.9l1.2 2a18.3 18.3 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.7 14.9c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>Continue with Discord</a>
+            <p class="privacy-note"><span>◉</span> We only request the access needed to manage servers you control.</p>
+            <div id="auth-message" class="auth-message" role="status"></div>
+          </div>
+          <div class="auth-footer"><span>WRAITHLYN © <span id="year"></span></span><span>BUILT FOR THE COMMUNITIES THAT MATTER</span></div>
+        </section>
+
+        <section id="setup-view" class="setup-view" hidden>
+          <div class="setup-card">
+            <div class="setup-icon">⚙</div>
+            <div class="eyebrow">ONE-TIME CONFIGURATION</div>
+            <h1>Almost ready<span>.</span></h1>
+            <p>The dashboard is running, but its server-side connection settings are incomplete. Add these values in the host’s environment panel, then restart the dashboard.</p>
+            <div class="setup-list" id="setup-missing" aria-live="polite"></div>
+            <div class="setup-note"><b>Your secrets stay on the server.</b><span>Do not paste tokens or database passwords into browser code or commit them to Git.</span></div>
+            <button class="button button-secondary" id="retry-setup">Check configuration again <span>↻</span></button>
+          </div>
+        </section>
+
+        <section id="loading-view" class="loading-view" aria-live="polite">
+          <div class="loader"></div><span>Preparing your workspace…</span>
+        </section>
+
+        <section id="dashboard-view" hidden>
+          <div id="overview-page" class="page-view">
+            <div class="page-heading heading-row">
+              <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Overview<span class="heading-period">.</span></h1><p>Everything you manage with Wraithlyn, at a glance.</p></div>
+              <button class="button button-secondary" id="refresh-guilds"><span>↻</span> Refresh</button>
+            </div>
+            <div class="overview-stats">
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">YOUR SERVERS</span><span class="stat-icon">◫</span></div><strong id="server-count">—</strong><small>Servers with Wraithlyn installed</small></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">CONFIGURATION</span><span class="stat-icon">✓</span></div><strong class="stat-online">Connected</strong><small>Dashboard settings sync with Wraithlyn</small></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-label">YOUR ACCESS</span><span class="stat-icon">◇</span></div><strong>Manage Server</strong><small>Settings are limited to servers you control</small></article>
+            </div>
+            <div class="section-heading"><div><h2>Select a server</h2><p>Choose a community to manage its Wraithlyn settings.</p></div><span class="section-count" id="server-count-label">0 SERVERS</span></div>
+            <div id="guild-grid" class="guild-grid"></div>
+            <div id="empty-guilds" class="empty-state" hidden><div class="empty-orbit">◫</div><h3>No manageable servers yet</h3><p>Wraithlyn needs to be in a server where you have Manage Server permission.</p></div>
+            <div id="overview-error" class="inline-error" hidden></div>
+            <div class="tip-card"><span class="tip-icon">✦</span><span><b>A little tip</b><small>Need Wraithlyn in another server? Invite it first, then refresh this page.</small></span><a href="https://discord.com/oauth2/authorize?client_id=" id="invite-link" target="_blank" rel="noreferrer">Invite Wraithlyn <span>↗</span></a></div>
+          </div>
+
+          <div id="settings-page" class="page-view" hidden>
+            <div class="page-heading heading-row settings-heading">
+              <div><button class="back-link" id="back-to-overview">← All servers</button><div class="eyebrow">SERVER SETTINGS</div><h1 id="guild-title">Server</h1><p>Configure Wraithlyn for this community.</p></div>
+              <div class="heading-actions"><span class="saved-state" id="saved-state"><i></i> All changes saved</span><button class="button button-primary" id="save-settings"><span>⌘</span> Save changes</button></div>
+            </div>
+            <div class="settings-layout">
+              <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+                <button class="settings-tab active" data-section="general"><span>◈</span> General</button>
+                <button class="settings-tab" data-section="welcome"><span>✧</span> Welcome</button>
+                <button class="settings-tab" data-section="social"><span>◎</span> Social alerts <i id="alert-count">0</i></button>
+              </div>
+              <div class="settings-main">
+                <section class="settings-section" id="section-general">
+                  <div class="section-title"><div><h2>General</h2><p>Set the basics for how Wraithlyn works in this server.</p></div><span class="section-glyph">◈</span></div>
+                  <div class="form-card">
+                    <div class="form-row"><div class="field-copy"><label for="prefix">Command prefix</label><p>Used for prefix commands. Slash commands are always available.</p></div><div class="prefix-control"><span></span><input id="prefix" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="prefix-help"><small id="prefix-help">1–10 characters</small></div></div>
+                  </div>
+                  <div class="section-title section-title-spaced"><div><h2>Audit logging</h2><p>Keep staff actions visible in a dedicated channel.</p></div></div>
+                  <div class="form-card">
+                    <div class="form-row"><div class="field-copy"><label>Audit log events</label><p>Send moderation and server activity logs to a channel.</p></div><label class="switch"><input type="checkbox" id="logging-enabled"><span class="switch-track"></span><span class="sr-only">Enable audit logging</span></label></div>
+                    <div class="form-row nested-field"><div class="field-copy"><label for="audit-channel">Log channel</label><p>Choose a channel where Wraithlyn can post embeds.</p></div><select id="audit-channel"><option value="">Select a channel…</option></select></div>
+                  </div>
+                </section>
+
+                <section class="settings-section" id="section-welcome" hidden>
+                  <div class="section-title"><div><h2>Welcome messages</h2><p>Give new members a thoughtful first hello.</p></div><span class="section-glyph">✧</span></div>
+                  <div class="form-card">
+                    <div class="form-row"><div class="field-copy"><label>Welcome system</label><p>Post a welcome when someone joins this server.</p></div><label class="switch"><input type="checkbox" id="welcome-enabled"><span class="switch-track"></span><span class="sr-only">Enable welcome messages</span></label></div>
+                    <div class="form-row nested-field"><div class="field-copy"><label for="welcome-channel">Welcome channel</label><p>Choose where new member messages should appear.</p></div><select id="welcome-channel"><option value="">Select a channel…</option></select></div>
+                    <div class="form-row stacked-field"><div class="field-copy"><label for="welcome-message">Welcome message</label><p>Use <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, or <code>{memberCount}</code>.</p></div><textarea id="welcome-message" rows="4" maxlength="1000" spellcheck="false"></textarea><div class="field-bottom"><span>Markdown is supported.</span><span id="message-count">0 / 1,000</span></div></div>
+                    <div class="form-row"><div class="field-copy"><label>Ping new members</label><p>Mention the member in the welcome message.</p></div><label class="switch"><input type="checkbox" id="welcome-ping"><span class="switch-track"></span><span class="sr-only">Ping new members</span></label></div>
+                  </div>
+                  <div class="preview-card"><div class="preview-label"><span class="preview-dot"></span> MESSAGE PREVIEW</div><div class="preview-message"><div class="preview-avatar">W</div><div><b>Wraithlyn <small>APP</small></b><p id="welcome-preview">Welcome @NewMember to Your Server!</p><span>Today at 12:00 PM</span></div></div></div>
+                </section>
+
+                <section class="settings-section" id="section-social" hidden>
+                  <div class="section-title"><div><h2>Social alerts</h2><p>Post new YouTube uploads automatically in your server.</p></div><span class="section-glyph">◎</span></div>
+                  <div class="notice-card"><span>ⓘ</span><p>Wraithlyn checks each feed every five minutes. The first check sets a starting point, so existing videos aren’t announced.</p></div>
+                  <div id="alerts-list" class="alerts-list"></div>
+                  <div id="alerts-empty" class="empty-alerts"><span>◎</span><b>No creators followed yet</b><small>Add a YouTube channel to start receiving upload alerts.</small></div>
+                  <div class="form-card add-alert-card">
+                    <div class="add-alert-header"><div><h3>Add a creator</h3><p>Use the creator’s YouTube channel ID (starts with UC).</p></div><span>YOUTUBE</span></div>
+                    <div class="add-alert-fields"><div class="input-wrap"><label for="youtube-id">CHANNEL ID</label><input id="youtube-id" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" maxlength="24" autocomplete="off" spellcheck="false"></div><div class="input-wrap"><label for="alert-channel">POST UPDATES TO</label><select id="alert-channel"><option value="">Select a channel…</option></select></div><button class="button button-secondary add-alert-button" id="add-alert">+ Add alert</button></div>
+                  </div>
+                  <p class="limit-note"><span id="alerts-used">0</span> of 10 alert slots used</p>
+                </section>
+                <div class="save-footer"><span class="saved-state"><i></i> Changes save to Wraithlyn's server settings</span><button class="button button-primary" id="save-settings-bottom">Save changes <span>→</span></button></div>
+              </div>
+            </div>
+            <div id="settings-error" class="inline-error" hidden></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
